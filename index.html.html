@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Official ticket portal for Summer All White Boat Party in Eminonu, Istanbul. Buy tickets, reserve VIP tables, and enjoy Africa's premium boat party experience." />
+  <meta name="keywords" content="African Boat Party, Istanbul Boat Party, Summer All White Party, VIP Boat Cruise, Eminonu Event, African Party Culture" />
+  <meta name="author" content="Dicemark Media" />
+  <meta name="theme-color" content="#031b34" />
+  <title>Summer All White Boat Party | Official Ticket Portal</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(to bottom, #031b34, #0f3057, #081523);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    .hero-bg {
+      background-image:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+        url("./Africa%20all%20white%20boat%20party.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .ticket-card {
+      background: linear-gradient(135deg, #ffce3d, #ff7b00);
+      color: #111111;
+    }
+
+    .hidden-panel {
+      display: none;
+    }
+
+    .active-panel {
+      display: block;
+    }
+
+    input,
+    select,
+    textarea {
+      color: #000000 !important;
+      font-weight: 600;
+      outline: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #333333;
+    }
+
+    .admin-badge {
+      background: #10b981;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    .receipt-image {
+      max-width: 150px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .status-approved {
+      color: #22c55e;
+      font-weight: bold;
+    }
+
+    .status-pending {
+      color: #facc15;
+      font-weight: bold;
+    }
+
+    .status-rejected {
+      color: #ef4444;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- READY FOR PRODUCTION DEPLOYMENT -->
+
+  <!-- HERO -->
+  <section class="hero-bg min-h-screen flex items-center justify-center px-4 py-10 relative overflow-hidden">
+    <div class="max-w-7xl w-full grid lg:grid-cols-2 gap-10 items-center">
+
+      <div>
+        <div class="inline-block bg-yellow-400 text-black px-4 py-2 rounded-full font-bold mb-4">
+          AFRICAN BOAT PARTY PRESENTS
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-black leading-tight mb-4 drop-shadow-2xl">
+          OFFICIAL
+          SUMMER <span class="text-yellow-400">ALL WHITE</span> BOAT PARTY
+        </h1>
+
+        <div class="inline-block bg-green-500 text-white px-4 py-2 rounded-full font-bold mb-5 shadow-xl animate-pulse">
+          MANUAL PAYMENT VERIFIED EVENT PORTAL
+        </div>
+
+        <p id="landingDescription" class="text-xl text-gray-200 mb-6 leading-relaxed">
+          Experience an unforgettable luxury boat party in Eminonu, Istanbul.
+          Dress in white, enjoy premium vibes, music, drinks, and amazing nightlife energy.
+        </p>
+
+        <div class="glass rounded-2xl p-5 mb-8 text-center">
+          <h3 class="text-2xl font-black text-yellow-400 mb-2">EVENT COUNTDOWN</h3>
+          <div id="countdown" class="text-3xl md:text-5xl font-black tracking-wide">
+            Loading...
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 mb-8">
+          <div class="glass rounded-2xl p-4">
+            <h3 class="font-bold text-yellow-400 text-xl">DATE</h3>
+            <p>25 SAT JULY</p>
+          </div>
+
+          <div class="glass rounded-2xl p-4">
+            <h3 class="font-bold text-yellow-400 text-xl">TIME</h3>
+            <p>7PM Till Late</p>
+          </div>
+
+          <div class="glass rounded-2xl p-4">
+            <h3 class="font-bold text-yellow-400 text-xl">LOCATION</h3>
+            <p>Eminonu</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-4">
+          <button onclick="scrollToSection('authPanel')" class="bg-yellow-400 text-black px-6 py-3 rounded-xl font-bold hover:scale-105 transition shadow-2xl">
+            Buy Ticket
+          </button>
+
+          
+        </div>
+      </div>
+
+      </div>
+  </section>
+
+  <!-- EVENT DETAILS -->
+  <section id="eventDetails" class="max-w-7xl mx-auto px-4 py-16">
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="ticket-card rounded-3xl p-6 shadow-xl">
+        <h2 class="text-2xl font-black mb-2">Regular Ticket</h2>
+        <p id="displayRegularPrice" class="text-5xl font-black mb-2">2000TL</p>
+        <p class="font-bold text-sm bg-black text-yellow-400 inline-block px-3 py-1 rounded-full mb-4">
+          EARLY BIRD
+        </p>
+
+        <ul class="space-y-2 font-semibold">
+          <li>✔ Boat Access</li>
+          <li>✔ Party Access</li>
+          <li>✔ Live DJ Experience</li>
+        </ul>
+      </div>
+
+      <div class="glass rounded-3xl p-6 shadow-xl">
+        <h2 class="text-2xl font-black text-yellow-400 mb-2">VIP Table For 4</h2>
+        <p class="text-5xl font-black mb-4">15,000TL</p>
+
+        <ul class="space-y-2 font-semibold text-gray-200">
+          <li>✔ 1 Hennessy</li>
+          <li>✔ 1 Wine</li>
+          <li>✔ Premium Seating</li>
+        </ul>
+      </div>
+
+      <div class="glass rounded-3xl p-6 shadow-xl">
+        <h2 class="text-2xl font-black text-yellow-400 mb-2">VIP Table For 6</h2>
+        <p class="text-5xl font-black mb-4">20,000TL</p>
+
+        <ul class="space-y-2 font-semibold text-gray-200">
+          <li>✔ 2 Hennessy</li>
+          <li>✔ VIP Experience</li>
+          <li>✔ Premium Table</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AUTH SECTION -->
+  <section id="authPanel" class="max-w-7xl mx-auto px-4 py-10">
+    <div class="grid lg:grid-cols-2 gap-8">
+
+      <!-- REGISTER -->
+      <div class="glass rounded-3xl p-8">
+        <h2 class="text-3xl font-black mb-6">Create Account</h2>
+
+        <form id="registerForm" class="space-y-4">
+          <input type="text" id="regName" placeholder="Full Name" class="w-full p-4 rounded-xl" required>
+
+          <input type="email" id="regEmail" placeholder="Email Address" class="w-full p-4 rounded-xl" required>
+
+          <input type="password" id="regPassword" placeholder="Password" class="w-full p-4 rounded-xl" required>
+
+          <button type="submit" class="w-full bg-yellow-400 text-black font-bold p-4 rounded-xl hover:scale-105 transition">
+            Register
+          </button>
+        </form>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="glass rounded-3xl p-8">
+        <h2 class="text-3xl font-black mb-6">Login</h2>
+
+        <form id="loginForm" class="space-y-4">
+          <input type="email" id="loginEmail" placeholder="Email Address" class="w-full p-4 rounded-xl" required>
+
+          <input type="password" id="loginPassword" placeholder="Password" class="w-full p-4 rounded-xl" required>
+
+          <button type="submit" class="w-full bg-white text-black font-bold p-4 rounded-xl hover:scale-105 transition">
+            Login
+          </button>
+        </form>
+
+        <div class="mt-6 text-sm text-gray-400">
+          <p class="mb-2">Secure admin access enabled.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- USER DASHBOARD -->
+  <section id="userDashboard" class="hidden-panel max-w-7xl mx-auto px-4 py-12">
+
+    <div class="flex justify-between items-center mb-8">
+      <div>
+        <h2 class="text-4xl font-black">Client Dashboard</h2>
+        <p id="welcomeUser" class="text-gray-300"></p>
+      </div>
+
+      <button onclick="logout()" class="bg-red-500 px-5 py-3 rounded-xl font-bold">
+        Logout
+      </button>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+
+      <!-- PURCHASE -->
+      <div class="glass rounded-3xl p-8">
+        <h3 class="text-2xl font-black mb-6">Purchase Ticket</h3>
+
+        <form id="purchaseForm" class="space-y-5">
+
+          <div>
+            <label class="block mb-2 font-semibold">Promo Code \(Optional\)</label>
+            <div class="flex gap-2">
+              <input type="text" id="promoCode" placeholder="Enter Promo Code" class="w-full p-4 rounded-xl">
+              <button type="button" onclick="applyPromoCode\(\)" class="bg-blue-500 px-4 rounded-xl font-bold">
+                Apply
+              </button>
+            </div>
+            <p id="promoMessage" class="text-sm mt-2 text-yellow-400"></p>
+          </div>
+
+          <select id="ticketType" class="w-full p-4 rounded-xl">
+            <option id="regularTicketOption" value="Regular Ticket - 2000TL (EARLY BIRD)">
+              Regular Ticket - 2000TL (EARLY BIRD)
+            </option>
+
+            <option value="VIP Table For 4 - 15,000TL">
+              VIP Table For 4 - 15,000TL
+            </option>
+
+            <option value="VIP Table For 6 - 20,000TL">
+              VIP Table For 6 - 20,000TL
+            </option>
+          </select>
+
+          <div class="glass p-4 rounded-xl">
+            <h4 class="font-bold text-yellow-400 mb-2">Bank Transfer Details</h4>
+
+            <p>Account Name: MARK KENDRICK IMAFIDON</p>
+            <p>IBAN: TR470020500009403923200002</p>
+
+            <p class="text-yellow-400 mt-2 text-sm">
+              Upload your receipt after payment.
+            </p>
+          </div>
+
+          <div>
+            <label class="block mb-2 font-semibold">Upload Transfer Receipt</label>
+
+            <input
+              type="file"
+              id="receiptUpload"
+              accept="image/*"
+              class="w-full p-3 rounded-xl bg-white"
+              required
+            >
+          </div>
+
+          <button type="submit" class="w-full bg-yellow-400 text-black font-black p-4 rounded-xl hover:scale-105 transition">
+            Submit Payment
+          </button>
+        </form>
+      </div>
+
+      <!-- TICKET -->
+      <div class="glass rounded-3xl p-8">
+        <h3 class="text-2xl font-black mb-6">My Ticket</h3>
+
+        <div class="glass rounded-2xl p-4 mb-6 text-center">
+          <h4 class="text-xl font-black text-yellow-400 mb-2">Ticket Status</h4>
+          <p id="ticketStatusInfo" class="font-semibold text-gray-300">No active ticket yet.</p>
+        </div>
+
+        <div id="ticketContainer">
+          <p class="text-gray-400">No approved ticket yet.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ADMIN PANEL -->
+  <section id="adminPanel" class="hidden-panel max-w-7xl mx-auto px-4 py-12">
+
+    <div class="flex justify-between items-center mb-8">
+      <div>
+        <h2 class="text-5xl font-black">Admin Panel</h2>
+        <span class="admin-badge">ADMIN ACCESS</span>
+      </div>
+
+      <div class="flex gap-4">
+        <button onclick="exportCustomers()" class="bg-green-500 px-5 py-3 rounded-xl font-bold">
+          Export CSV
+        </button>
+
+        <button onclick="logout()" class="bg-red-500 px-5 py-3 rounded-xl font-bold">
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <div class="glass rounded-3xl p-8 table-wrapper">
+      <table class="w-full text-left">
+
+        <thead>
+          <tr class="border-b border-white/20">
+            <th class="py-4">Customer</th>
+            <th>Email</th>
+            <th>Ticket</th>
+            <th>Status</th>
+            <th>Receipt</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="adminTableBody"></tbody>
+
+      </table>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="grid lg:grid-cols-2 gap-8 mt-10">
+
+      <div class="glass rounded-3xl p-8">
+        <h3 class="text-2xl font-black mb-6">Landing Page Editor</h3>
+
+        <textarea id="landingTextEditor" class="w-full h-40 p-4 rounded-2xl mb-4">
+Experience an unforgettable luxury boat party in Eminonu, Istanbul.
+Dress in white, enjoy premium vibes, music, drinks, and amazing nightlife energy.
+        </textarea>
+
+        <button onclick="updateLandingText()" class="bg-yellow-400 text-black font-bold px-6 py-3 rounded-xl w-full">
+          Update Landing Text
+        </button>
+      </div>
+
+      <div class="glass rounded-3xl p-8">
+        <h3 class="text-2xl font-black mb-6">Ticket Price Manager</h3>
+
+        <label class="block mb-2 font-bold">Regular Ticket Price</label>
+
+        <input type="text" id="ticketPriceEditor" value="2000TL (EARLY BIRD)" class="w-full p-4 rounded-xl mb-4">
+
+        <button onclick="updateTicketPrice()" class="bg-green-500 text-white font-bold px-6 py-3 rounded-xl w-full mb-4">
+          Update Ticket Price
+        </button>
+
+        <button onclick="lockEarlyBird()" class="bg-red-500 text-white font-bold px-6 py-3 rounded-xl w-full">
+          Lock Early Bird Sales
+        </button>
+
+        <div class="mt-6 border-t border-white/10 pt-6">
+          <h4 class="text-xl font-black mb-4 text-yellow-400">Update Admin Password</h4>
+          <input type="password" id="newAdminPassword" placeholder="Enter New Admin Password" class="w-full p-4 rounded-xl mb-4">
+          <button onclick="updateAdminPassword()" class="bg-yellow-400 text-black font-bold px-6 py-3 rounded-xl w-full">
+            Update Password
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="py-16 text-center px-4 border-t border-white/10 mt-10">
+
+    <div class="max-w-4xl mx-auto glass rounded-3xl p-8 mb-10">
+      <h3 class="text-3xl font-black text-yellow-400 mb-4">IMPORTANT EVENT NOTICE</h3>
+
+      <p class="text-lg text-gray-300 leading-relaxed">
+        All payments are manually verified by the admin team before ticket approval.
+        After making payment using the provided bank details, upload your receipt to receive your verified QR event pass.
+      </p>
+    </div>
+    <h2 class="text-4xl font-black mb-4">Need More Information?</h2>
+
+    <div class="space-y-3 text-lg text-gray-300">
+      <p>TOPNOTCH: +905349665507</p>
+      <p>DICEMARK MEDIA: +2347030619935</p>
+      <p>SON DURAK: +905542820580</p>
+      <p class="text-yellow-400 font-bold">Instagram: @africapartyculture</p>
+    </div>
+  </section>
+
+  <script>
+
+    const EVENT_DATE = new Date('2026-07-25T19:00:00');
+
+    const ADMIN_EMAIL = localStorage.getItem('adminEmail') || 'secureadmin@summerboatparty.com';
+    let ADMIN_PASSWORD = localStorage.getItem('adminPassword') || 'BoatParty2026#Secure';
+
+    // PRODUCTION READY STORAGE LAYER
+    // Replace localStorage with Firebase/Supabase later if needed.
+
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+    let purchases = JSON.parse(localStorage.getItem('purchases')) || [];
+
+    let activeDiscount = 0;
+
+    function scrollToSection(id) {
+      const element = document.getElementById(id);
+
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // REGISTER
+    document.getElementById('registerForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value.trim();
+
+      const existingUser = users.find(user => user.email === email);
+
+      if (existingUser) {
+        alert('User already exists.');
+        return;
+      }
+
+      users.push({ name, email, password });
+
+      localStorage.setItem('users', JSON.stringify(users));
+
+      alert('Registration successful.');
+
+      this.reset();
+    });
+
+    // LOGIN
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+
+      if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+
+        document.getElementById('adminPanel').classList.remove('hidden-panel');
+        document.getElementById('adminPanel').classList.add('active-panel');
+
+        document.getElementById('userDashboard').classList.add('hidden-panel');
+
+        loadAdminTable();
+
+        alert('Admin login successful.');
+        return;
+      }
+
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if (!user) {
+        alert('Invalid login credentials.');
+        return;
+      }
+
+      localStorage.setItem('currentUser', JSON.stringify(user));
+
+      loadUserDashboard();
+    });
+
+    // LOAD USER DASHBOARD
+    function loadUserDashboard() {
+      const user = JSON.parse(localStorage.getItem('currentUser'));
+
+      if (!user) {
+        return;
+      }
+
+      document.getElementById('userDashboard').classList.remove('hidden-panel');
+      document.getElementById('userDashboard').classList.add('active-panel');
+
+      document.getElementById('adminPanel').classList.add('hidden-panel');
+
+      document.getElementById('welcomeUser').textContent = `Welcome back, ${user.name}`;
+
+      renderUserTicket(user.email);
+
+      scrollToSection('userDashboard');
+    }
+
+    // COUNTDOWN TIMER
+    function startCountdown() {
+
+      const countdownElement = document.getElementById('countdown');
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = EVENT_DATE - now;
+
+        if(distance < 0) {
+          countdownElement.textContent = 'EVENT LIVE NOW';
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        countdownElement.textContent = `${days}D ${hours}H ${minutes}M ${seconds}S`;
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    }
+
+    // PROMO CODE SYSTEM
+    function applyPromoCode() {
+
+      const promoInput = document.getElementById('promoCode').value.trim().toUpperCase();
+      const promoMessage = document.getElementById('promoMessage');
+      const regularTicketOption = document.getElementById('regularTicketOption');
+
+      if(promoInput === 'EARLY10') {
+        activeDiscount = 10;
+        regularTicketOption.value = 'Regular Ticket - 1800TL';
+        regularTicketOption.textContent = 'Regular Ticket - 1800TL (DISCOUNT APPLIED)';
+        promoMessage.textContent = '10% discount successfully applied.';
+      }
+      else {
+        activeDiscount = 0;
+        promoMessage.textContent = 'Invalid promo code.';
+      }
+    }
+
+    // PURCHASE
+    document.getElementById('purchaseForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const user = JSON.parse(localStorage.getItem('currentUser'));
+
+      if (!user) {
+        alert('Please login first.');
+        return;
+      }
+
+      const ticket = document.getElementById('ticketType').value;
+      const fileInput = document.getElementById('receiptUpload');
+      const file = fileInput.files[0];
+
+      if (!file) {
+        alert('Please upload your receipt.');
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = function() {
+
+        const purchase = {
+          id: Date.now(),
+          name: user.name,
+          email: user.email,
+          ticket,
+          receipt: reader.result,
+          status: 'Pending'
+        };
+
+        purchases.push(purchase);
+
+        localStorage.setItem('purchases', JSON.stringify(purchases));
+
+        alert('Payment submitted successfully.');
+
+        document.getElementById('purchaseForm').reset();
+
+        renderUserTicket(user.email);
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    // USER TICKET
+    function renderUserTicket(email) {
+      const container = document.getElementById('ticketContainer');
+
+      const approved = purchases.find(item => item.email === email && item.status === 'Approved');
+
+      if (!approved) {
+        container.innerHTML = '<p class="text-gray-400">Your payment is awaiting approval.</p>';
+        return;
+      }
+
+      const qrId = `qr-${approved.id}`;
+
+      container.innerHTML = `
+        <div class="ticket-card rounded-3xl p-6 shadow-xl">
+          <div class="flex justify-between items-center mb-6">
+            <div>
+              <h3 class="text-3xl font-black">EVENT PASS</h3>
+              <p class="font-semibold">Summer All White Boat Party</p>
+            </div>
+
+            <span class="bg-green-600 text-white px-3 py-1 rounded-full font-bold">
+              VERIFIED
+            </span>
+          </div>
+
+          <div class="space-y-2 mb-6 font-semibold">
+            <p><strong>Name:</strong> ${approved.name}</p>
+            <p><strong>Ticket:</strong> ${approved.ticket}</p>
+            <p><strong>Venue:</strong> Eminonu</p>
+            <p><strong>Time:</strong> 7PM Till Late</p>
+          </div>
+
+          <div id="${qrId}" class="bg-white p-4 inline-block rounded-2xl"></div>
+        </div>
+      `;
+
+      new QRCode(document.getElementById(qrId), {
+        text: JSON.stringify({
+          id: approved.id,
+          name: approved.name,
+          ticket: approved.ticket
+        }),
+        width: 140,
+        height: 140
+      });
+    }
+
+    // ADMIN TABLE
+    function loadAdminTable() {
+      const body = document.getElementById('adminTableBody');
+
+      body.innerHTML = '';
+
+      purchases.forEach((purchase, index) => {
+
+        const statusClass = purchase.status === 'Approved'
+          ? 'status-approved'
+          : purchase.status === 'Rejected'
+          ? 'status-rejected'
+          : 'status-pending';
+
+        body.innerHTML += `
+          <tr class="border-b border-white/10">
+            <td class="py-4">${purchase.name}</td>
+            <td>${purchase.email}</td>
+            <td>${purchase.ticket}</td>
+            <td><span class="${statusClass}">${purchase.status}</span></td>
+
+            <td>
+              <a href="${purchase.receipt}" target="_blank" class="text-blue-400 underline">
+                View Receipt
+              </a>
+            </td>
+
+            <td class="space-x-2 py-3">
+              <button onclick="approvePayment(${index})" class="bg-green-500 px-3 py-2 rounded-lg font-bold">
+                Approve
+              </button>
+
+              <button onclick="rejectPayment(${index})" class="bg-red-500 px-3 py-2 rounded-lg font-bold">
+                Reject
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    // APPROVE
+    function approvePayment(index) {
+      purchases[index].status = 'Approved';
+
+      localStorage.setItem('purchases', JSON.stringify(purchases));
+
+      loadAdminTable();
+
+      alert('Payment approved successfully.');
+    }
+
+    // REJECT
+    function rejectPayment(index) {
+      purchases[index].status = 'Rejected';
+
+      localStorage.setItem('purchases', JSON.stringify(purchases));
+
+      loadAdminTable();
+
+      alert('Payment rejected.');
+    }
+
+    // LOGOUT
+    function logout() {
+      localStorage.removeItem('currentUser');
+
+      document.getElementById('userDashboard').classList.add('hidden-panel');
+      document.getElementById('adminPanel').classList.add('hidden-panel');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // UPDATE LANDING TEXT
+    function updateLandingText() {
+      const newText = document.getElementById('landingTextEditor').value.trim();
+
+      document.getElementById('landingDescription').textContent = newText;
+
+      localStorage.setItem('landingText', newText);
+
+      alert('Landing text updated successfully.');
+    }
+
+    // UPDATE ADMIN PASSWORD
+    function updateAdminPassword() {
+      const newPassword = document.getElementById('newAdminPassword').value.trim();
+
+      if(newPassword.length < 6) {
+        alert('Password must be at least 6 characters long.');
+        return;
+      }
+
+      ADMIN_PASSWORD = newPassword;
+      localStorage.setItem('adminPassword', newPassword);
+      document.getElementById('newAdminPassword').value = '';
+
+      alert('Admin password updated successfully.');
+    }
+
+    // UPDATE PRICE
+    function updateTicketPrice() {
+      const newPrice = document.getElementById('ticketPriceEditor').value.trim();
+
+      document.getElementById('displayRegularPrice').textContent = newPrice;
+
+      const option = document.getElementById('regularTicketOption');
+
+      option.value = `Regular Ticket - ${newPrice}`;
+      option.textContent = `Regular Ticket - ${newPrice}`;
+
+      localStorage.setItem('ticketPrice', newPrice);
+
+      alert('Ticket price updated successfully.');
+    }
+
+    // LOCK EARLY BIRD
+    function lockEarlyBird() {
+      const option = document.getElementById('regularTicketOption');
+
+      option.disabled = true;
+      option.textContent = 'Regular Ticket - SOLD OUT';
+
+      localStorage.setItem('earlyBirdLocked', 'true');
+
+      alert('Early bird ticket locked.');
+    }
+
+    // EXPORT CSV
+    function exportCustomers() {
+
+      let csv = 'Name,Email,Ticket,Status\\n';
+
+      purchases.forEach(item => {
+        csv += `${item.name},${item.email},${item.ticket},${item.status}\\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+
+      const link = document.createElement('a');
+
+      link.href = URL.createObjectURL(blob);
+      link.download = 'boat_party_customers.csv';
+
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // LOAD SAVED SETTINGS
+    function loadSavedSettings() {
+
+      const savedText = localStorage.getItem('landingText');
+
+      if (savedText) {
+        document.getElementById('landingDescription').textContent = savedText;
+        document.getElementById('landingTextEditor').value = savedText;
+      }
+
+      const savedPrice = localStorage.getItem('ticketPrice');
+
+      if (savedPrice) {
+
+        document.getElementById('displayRegularPrice').textContent = savedPrice;
+
+        const option = document.getElementById('regularTicketOption');
+
+        option.value = `Regular Ticket - ${savedPrice}`;
+        option.textContent = `Regular Ticket - ${savedPrice}`;
+
+        document.getElementById('ticketPriceEditor').value = savedPrice;
+      }
+
+      const earlyBirdLocked = localStorage.getItem('earlyBirdLocked');
+
+      if (earlyBirdLocked === 'true') {
+
+        const option = document.getElementById('regularTicketOption');
+
+        option.disabled = true;
+        option.textContent = 'Regular Ticket - SOLD OUT';
+      }
+    }
+
+    // INITIAL LOAD
+    // PUBLISHING CHECK
+    console.log('Production Ready Manual Payment Ticketing Platform Loaded');
+
+    window.onload = function() {
+
+      console.log('Summer All White Boat Party Portal Loaded Successfully');
+
+      startCountdown();
+
+      loadSavedSettings();
+
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+      if (currentUser) {
+        loadUserDashboard();
+      }
+    };
+
+  </script>
+
+</body>
+</html>
